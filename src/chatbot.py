@@ -8,7 +8,7 @@ load_dotenv()
 
 # ── LLM Backend Config ────────────────────────────────────────────────────────
 MODEL = "gemma4:e4b"  # Ollama local model
-GROQ_MODEL = "llama-3.1-8b-instant"  # Groq cloud model
+GROQ_MODEL = "qwen/qwen3.8-27b"  # Groq cloud model
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")  # "ollama" or "groq"
 
 
