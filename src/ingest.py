@@ -71,8 +71,8 @@ def merge_split_tables(blocks):
         while j < len(result) and result[j]["type"] != "table":
             j += 1
 
-        if j >= len(result) - 1:
-            break
+        if j >= len(result):
+            continue
 
         a = result[i]
         b = result[j]
@@ -80,8 +80,9 @@ def merge_split_tables(blocks):
         #  Merge condition: consecutive pages and same no. of columns
         if b["page_number"] == a["page_number"] + 1 and column_count(a["text"]) == column_count(b["text"]):
 
+            lines_a = a["text"].strip().split("\n")
             lines_b = b["text"].strip().split("\n")
-            b_data_rows = [lines_b[0]] + lines_b[2:]
+            b_data_rows = lines_b[2:] if lines_b[0] == lines_a[0] else [lines_b[0]] + lines_b[2:]
 
             merged_text = a["text"] + "\n" + "\n".join(b_data_rows)
 
@@ -136,7 +137,7 @@ def load_pdf(pdf_path: str) -> list[dict]:
                 for bbox in table_bboxes:
                     # pdfplumber: outside_bbox removes content inside that box
                     non_table_page = non_table_page.outside_bbox(bbox)
-                    plain_text = non_table_page.extract_text()
+                plain_text = non_table_page.extract_text()
             else:
                 plain_text = page.extract_text()
 
