@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # ── LLM Backend Config ────────────────────────────────────────────────────────
-MODEL = "gemma4:e4b"  # Ollama local model
+MODEL = "qwen3:8b"  # Ollama local model
 GROQ_MODEL = "qwen/qwen3.8-27b"  # Groq cloud model
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")  # "ollama" or "groq"
 
