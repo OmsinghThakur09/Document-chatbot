@@ -196,24 +196,4 @@ streamlit run src/app.py
 
 ---
 
-## Client Use Cases
-
-- **Legal teams** — search contracts, NDAs, and case documents without reading 80 pages
-- **HR departments** — answer employee policy questions at scale without manual lookup
-- **Product teams** — build support bots from technical manuals and documentation
-- **Recruitment agencies** — search through job descriptions and compliance documents
-
-**Revenue potential: ₹25,000 – ₹80,000 per project**
-
----
-
-## Non-Negotiable Rules (Personal Sprint Rules)
-
-- Never commit `.env` — API keys go in `.env`, `.env` goes in `.gitignore`
-- Always build paths from `__file__` — never relative paths that break on different machines
-- Always use `get_or_create_collection` — prevents duplicate collection crashes on re-ingestion
-- Embedding model must match between `ingest.py` and `retriever.py` — different model = wrong vector space = garbage results
-
----
-
 *Built by Om Sanjaysingh Bais — omthakur0718@gmail.com*
